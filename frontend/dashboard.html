@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Balibima</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">
+        <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10" />
+                <path d="M12 20v-8" />
+                <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+        </span>
+        <span class="logo-text">Balibima <small class="logo-sub">बाली बीमा</small></span>
+    </a>
+    <nav>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="soil.html">Soil &amp; Harvest</a>
+        <a href="apply.html">Apply</a>
+        <a href="claim.html">Report Damage</a>
+        <a href="about.html">About Us</a>
+    </nav>
+    <div class="header-register" id="headerUserActions">
+        <span id="headerUserName" class="user-pill">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Farmer</span>
+        </span>
+        <button class="btn secondary sm" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main class="dashboard">
+    <h1 id="welcomeName">Farmer Dashboard</h1>
+    <p id="userLocationSub">Manage your insurance applications and crop damage reports.</p>
+    <p id="dashboardMessage" class="auth-alert error" role="status" aria-live="polite" style="display:none;" hidden></p>
+
+    <div class="cards">
+        <article class="card"><h3>Applications</h3><p class="number" id="appCount">0</p></article>
+        <article class="card"><h3>Pending Applications</h3><p class="number" id="pendingCount">0</p></article>
+        <article class="card"><h3>Damage Claims</h3><p class="number" id="claimCount">0</p></article>
+    <article class="card"><h3>Active Demo Policies</h3><p class="number" id="demoPolicyCount">0</p></article>
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="apply.html">+ Apply for Insurance</a>
+        <a class="btn secondary" href="claim.html">Report Crop Damage</a>
+        <a class="btn secondary" href="soil.html" style="display:inline-flex; align-items:center; gap:6px;">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"/>
+                <path d="m17 5-5-3-5 3"/>
+                <path d="m17 19-5 3-5-3"/>
+            </svg>
+            <span>Soil &amp; Harvest Advisor</span>
+        </a>
+    </div>
+
+    <section class="content-card">
+        <h2>My Insurance Applications</h2>
+        <div id="applicationsList"></div>
+    </section>
+
+    <section class="content-card">
+        <h2>My Demonstration Policies</h2>
+        <p>Issued demonstration documents are non-binding and are not valid insurance policies.</p>
+        <div id="demoPoliciesList"></div>
+    </section>
+
+    <section class="content-card">
+        <h2>My Damage Claims</h2>
+        <div id="claimsList"></div>
+    </section>
+
+    <section class="content-card">
+        <div class="section-header-flex">
+            <h2>Recent Soil Quality Tests</h2>
+            <a class="btn sm secondary" href="soil.html">Open Soil &amp; Harvest Lab</a>
+        </div>
+        <div id="dashboardSoilList"></div>
+    </section>
+</main>
+
+<!-- Land Plot Map Modal -->
+<div id="landPlotModal" class="modal" style="display:none;" onclick="closeLandPlotModal(event)">
+    <div class="modal-content modal-lg">
+        <span class="modal-close" onclick="closeLandPlotModal()">&times;</span>
+        <div class="modal-map-header">
+            <div>
+                <h3 id="modalPlotTitle" style="color:var(--dark-green); margin-bottom:4px;">Farm Land Plot</h3>
+                <p id="modalPlotSubtitle" class="hint" style="margin:0;">Geospatial Boundary &amp; Verification</p>
+            </div>
+            <div id="modalPlotBadgeContainer"></div>
+        </div>
+        
+        <div id="modalMapWrapper" style="position:relative; margin:16px 0; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
+            <div id="modalMap" style="height:360px; width:100%;"></div>
+        </div>
+
+        <div class="modal-plot-stats-grid">
+            <div class="modal-stat-card">
+                <span class="calc-label">Boundary Perimeter</span>
+                <b id="modalPlotPoints">4 Points</b>
+            </div>
+            <div class="modal-stat-card">
+                <span class="calc-label">Calculated Area</span>
+                <b id="modalPlotArea" class="text-green">4.00 Ropani</b>
+            </div>
+            <div class="modal-stat-card">
+                <span class="calc-label">Crop Protected</span>
+                <b id="modalPlotCrop">Rice / Paddy</b>
+            </div>
+            <div class="modal-stat-card">
+                <span class="calc-label">Risk Profile</span>
+                <b id="modalPlotRisk" style="color:#b45309;">River Basin Zone</b>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Balibima | Agriculture & Food System Hackathon</p>
+    <small>Prototype only. Actual insurance terms must be confirmed with an authorized insurer.</small>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

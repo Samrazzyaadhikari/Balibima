@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstration Payment | Balibima</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="dashboard.html">Balibima <small class="logo-sub">à¤¬à¤¾à¤²à¥€ à¤¬à¥€à¤®à¤¾</small></a>
+    <nav><a href="dashboard.html">Dashboard</a><a href="about.html">About Us</a></nav>
+    <div class="header-register"><button class="btn secondary sm" onclick="logout()">Logout</button></div>
+</header>
+<main class="demo-payment-page">
+    <p class="eyebrow">DEMONSTRATION ONLY</p>
+    <h1>Approved application payment</h1>
+    <p class="demo-disclosure"><b>No real money will be transferred.</b> This simulation does not connect to eSewa, Khalti, a bank, or an insurer and does not activate insurance coverage.</p>
+    <div id="paymentMessage" class="wizard-message" role="status" aria-live="polite">Loading approved quotation…</div>
+    <section class="payment-card" id="paymentCard" hidden>
+        <h2>Payment summary</h2>
+        <dl id="paymentSummary"></dl>
+        <section id="simulationControls" hidden>
+            <label for="simulationOutcome">Simulated result</label>
+            <select id="simulationOutcome"><option value="success">Successful demo payment</option><option value="failed">Failed demo payment</option><option value="cancelled">Cancelled demo payment</option></select>
+            <button type="button" class="btn" id="simulatePayment">Simulate Payment</button>
+            <p class="hint">Payment mode: DEMO. The payable amount is loaded from the backend-approved quotation.</p>
+        </section>
+        <section id="paymentResults" aria-live="polite"></section>
+        <a class="btn secondary" href="dashboard.html">Return to Dashboard</a>
+    </section>
+</main>
+<footer><p>Balibima · Demonstration payment only</p><small>No premium collection, payment processing, or policy issuance is performed by this page.</small></footer>
+<script src="api.js"></script>
+<script src="app.js"></script>
+<script src="payment.js"></script>
+</body>
+</html>

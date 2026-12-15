@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Insurance | Balibima</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="apply-wizard.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">
+        <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10" />
+                <path d="M12 20v-8" />
+                <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+        </span>
+        <span class="logo-text">Balibima <small class="logo-sub">बाली बीमा</small></span>
+    </a>
+    <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="soil.html">Soil &amp; Harvest</a>
+        <a href="apply.html" class="active">Apply</a>
+        <a href="claim.html">Report Damage</a>
+        <a href="workflows.html">Field Visits / निरीक्षण</a>
+        <a href="about.html">About Us</a>
+    </nav>
+    <div class="header-register" id="headerUserActions">
+        <span id="headerUserName" class="user-pill">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Farmer</span>
+        </span>
+        <button class="btn secondary sm" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main class="form-container wide">
+    <h1>Crop Insurance Application</h1>
+    <p>Enter your farm and crop details.</p>
+
+    <form id="applicationForm" class="grid-form">
+        <div><label>Farmer Name *</label><input id="farmerName" name="farmerName" required></div>
+        <div><label>Phone Number *</label><input id="farmerPhone" name="phone" required></div>
+        <div><label>Location *</label><input id="farmerLocation" name="location" required></div>
+        <div><label>District / जिल्ला *</label><input name="district" required maxlength="100"></div>
+        <div><label>Municipality / गाउँपालिका वा नगरपालिका *</label><input name="municipality" required maxlength="120"></div>
+        <div><label>Ward / वडा *</label><input name="ward" required maxlength="20"></div>
+        <div><label>Kitta number / कित्ता नम्बर *</label><input name="kittaNumber" required maxlength="100" aria-describedby="kittaHelp"><small id="kittaHelp" class="hint">A parcel number alone does not prove ownership.</small></div>
+        <div><label>Land arrangement / जग्गाको प्रकार *</label><select name="ownershipType" required><option value="">Select</option><option value="owned">Owned / आफ्नै</option><option value="leased">Leased / लिज</option><option value="rented">Rented / भाडामा</option><option value="family">Family owned / पारिवारिक</option></select></div>
+        <div><label>Season / सिजन *</label><input name="season" required maxlength="80" placeholder="e.g. Monsoon 2026"></div>
+        <div class="full"><label>Land ownership or authorization documents / जग्गाको स्वामित्व वा अख्तियारी कागजात *</label><input name="landDocuments" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple required><small class="hint">Upload title documents, or lease/rental/family authorization papers. PDF or image, up to 10 MB per file. Documents go to manual officer review.</small></div>
+
+        <div>
+            <label>Crop Type *</label>
+            <select name="crop" required>
+                <option value="">Select crop</option>
+                <option>Rice / Paddy</option>
+                <option>Maize</option>
+                <option>Wheat</option>
+                <option>Potato</option>
+                <option>Vegetables</option>
+                <option>Fruits</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <div><label>Land Area *</label><input id="areaInput" name="area" type="number" min="0.01" step="0.01" required placeholder="e.g. 4"></div>
+        <div>
+            <label>Area Unit</label>
+            <select id="areaUnitSelect" name="areaUnit"><option>Ropani</option><option>Hectare</option><option>Bigha</option><option>Katha</option></select>
+        </div>
+
+        <!-- Land Plotting Map Section -->
+        <div class="full land-plot-section">
+            <div class="map-section-header">
+                <div>
+                    <label style="margin:0; font-size:15px; color:var(--dark-green); display:flex; align-items:center; gap:8px;">
+                        <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                            <line x1="9" y1="3" x2="9" y2="18" />
+                            <line x1="15" y1="6" x2="15" y2="21" />
+                        </svg>
+                        Plot Farm Land Boundary on Map (GIS Mapping)
+                    </label>
+                    <p class="hint" style="margin-top:2px;">Click on the map to outline the perimeter of your crop field. Area in Ropani/Bigha will be computed automatically.</p>
+                </div>
+                <div class="map-tools">
+                    <button type="button" class="btn secondary sm" id="btnLocateMe" onclick="getUserLocation()" title="Use GPS location">
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y1="12"/><line x1="19" y1="12" x2="22" y1="12"/></svg>
+                        Locate Me
+                    </button>
+                    <button type="button" class="btn secondary sm" id="btnUndoPoint" onclick="undoLastPlotPoint()" title="Undo last point">
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                        Undo Point
+                    </button>
+                    <button type="button" class="btn secondary sm" id="btnClearPlot" onclick="clearPlotMap()" title="Clear plot">
+                        <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        Clear Plot
+                    </button>
+                </div>
+            </div>
+
+            <div class="map-navigation-controls">
+                <label class="map-province-control" for="provinceSelect">Jump to province
+                    <select id="provinceSelect" aria-label="Select a province">
+                        <option value="all">All Nepal</option>
+                        <option value="Koshi Province">Koshi Province</option>
+                        <option value="Madhesh Province">Madhesh Province</option>
+                        <option value="Bagmati Province">Bagmati Province</option>
+                        <option value="Gandaki Province">Gandaki Province</option>
+                        <option value="Lumbini Province">Lumbini Province</option>
+                        <option value="Karnali Province">Karnali Province</option>
+                        <option value="Sudurpashchim Province">Sudurpashchim Province</option>
+                    </select>
+                </label>
+                <button type="button" class="btn secondary sm" id="viewAllNepal">View All Nepal</button>
+                <div class="map-view-switch" role="group" aria-label="Map view">
+                    <button type="button" class="btn secondary sm" id="satelliteView" aria-pressed="true">Satellite</button>
+                    <button type="button" class="btn secondary sm" id="streetView" aria-pressed="false">Street</button>
+                </div>
+            </div>
+            <p id="mapProviderNotice" class="map-provider-notice" role="status" aria-live="polite" hidden></p>
+
+            <div class="land-map-wrapper">
+                <div id="landMap" style="height: 380px; width: 100%;"></div>
+                <div class="map-tip-overlay">
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span>Click map to add boundary points (min 3 points)</span>
+                </div>
+            </div>
+            <small class="map-data-attribution">Province boundaries: Open Knowledge Nepal, LocalBoundaries · CC BY 4.0</small>
+
+            <div class="plot-calc-bar" id="plotCalcBar">
+                <div class="plot-calc-info">
+                    <span class="plot-points-count" id="plotPointsCount">0 Points Plotted</span>
+                    <div class="plot-calc-stats">
+                        <div><span>Measured Area:</span> <b id="plotAreaM2">0 m²</b></div>
+                        <div><span>Nepali Units:</span> <b id="plotAreaRopani" class="text-green">0.00 Ropani</b> / <b id="plotAreaBigha" class="text-dark-green">0.00 Bigha</b></div>
+                    </div>
+                </div>
+                <button type="button" class="btn sm" id="btnSyncArea" style="display:none;" onclick="syncPlottedAreaToForm()">
+                    <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Use in Land Area</span>
+                </button>
+            </div>
+
+            <input type="hidden" id="landCoordinates" name="landCoordinates" value="">
+        </div>
+
+        <div><label>Planting Date *</label><input name="plantingDate" type="date" required></div>
+        <div><label>Expected Harvest Date</label><input name="harvestDate" type="date"></div>
+        <div><label>Estimated Crop Value (NPR) *</label><input id="cropValueInput" name="cropValue" type="number" min="1000" step="500" required placeholder="e.g. 150000"></div>
+
+        <div class="full" id="subsidyEstimator">
+            <div class="calculator-box">
+                <h4 style="display:flex; align-items:center; gap:8px;">
+                    <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6"/>
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                    </svg>
+                    Subsidy Estimate / अनुदान अनुमान
+                </h4>
+                <label for="subsidyRuleSelect">Program rule / कार्यक्रम नियम</label><select id="subsidyRuleSelect"><option value="">No active rule configured</option></select>
+                <p id="subsidyEstimate" class="hint" aria-live="polite">No estimate is available until an authorized administrator configures a current program rule with its source.</p>
+            </div>
+        </div>
+
+        <div class="full"><label>Additional Details</label><textarea name="notes" rows="4" placeholder="Describe your farm plot, landmarks, or special soil characteristics"></textarea></div>
+
+        <p class="hint full">All parcels go to authorized manual verification. Subsidy figures are estimates only, based on current stored program rules.</p>
+        <button class="btn full" type="submit">Submit Application</button>
+        <p id="applicationMessage" class="full"></p>
+    </form>
+</main>
+<footer>
+    <p>© 2026 Balibima | Agriculture & Food System</p>
+    <small>Prototype only. Actual insurance terms must be confirmed with an authorized insurer.</small>
+</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="map-config.local.js"></script>
+<script src="api.js"></script>
+<script src="apply-wizard.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

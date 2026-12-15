@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Balibima</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">
+        <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10" />
+                <path d="M12 20v-8" />
+                <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+        </span>
+        <span class="logo-text">Balibima <small class="logo-sub">बाली बीमा</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="soil.html">Soil &amp; Harvest</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#services">Services</a>
+    </nav>
+    <div class="header-register">
+        <a class="btn secondary sm" href="login.html">Login</a>
+    </div>
+</header>
+
+<main class="form-container">
+    <h1>Create Farmer Account</h1>
+    <p>Register to apply for insurance and submit your land documents for manual review.</p>
+
+    <div id="authStatusAlert" class="auth-alert" style="display:none;"></div>
+
+    <form id="registerForm">
+        <label for="regName">Full Name *</label>
+        <input id="regName" name="name" required placeholder="Enter your full name (e.g. Sita Devi Sharma)">
+
+        <label for="regPhone">Phone Number *</label>
+        <input id="regPhone" name="phone" required placeholder="e.g. 9812345678" autocomplete="tel">
+
+        <label for="regEmail">Email Address (Optional)</label>
+        <input id="regEmail" name="email" type="email" placeholder="e.g. sita@example.com" autocomplete="email">
+
+        <label for="regLocation">District &amp; Municipality *</label>
+        <input id="regLocation" name="location" required placeholder="e.g. Chitwan, Bharatpur-11">
+
+        <label for="regPassword">Password * <small style="color:var(--muted); font-weight:normal;">(Minimum 12 characters)</small></label>
+        <div class="password-input-wrapper">
+            <input id="regPassword" name="password" type="password" required minlength="12" placeholder="Create a strong password" autocomplete="new-password">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassword', this)" aria-label="Toggle password visibility" title="Show or hide password">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+
+        <label for="regConfirmPassword">Confirm Password *</label>
+        <div class="password-input-wrapper">
+            <input id="regConfirmPassword" name="confirmPassword" type="password" required minlength="12" placeholder="Re-enter password to confirm" autocomplete="new-password">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regConfirmPassword', this)" aria-label="Toggle password visibility" title="Show or hide password">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+
+        <button id="registerSubmitBtn" class="btn full" type="submit">
+            <span>Register Farmer Account</span>
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+        </button>
+        <p id="registerMessage"></p>
+    </form>
+
+    <p style="text-align:center;">Already registered? <a href="login.html" style="font-weight:bold; color:var(--green);">Login here</a></p>
+</main>
+<footer>
+    <p>© 2026 Balibima | Agriculture & Food System Hackathon</p>
+    <small>Prototype only. Actual insurance terms must be confirmed with an authorized insurer.</small>
+</footer>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

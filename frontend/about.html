@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Balibima - Digital Crop Insurance Platform Nepal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sticky Header Navigation -->
+<header>
+    <a class="logo" href="index.html">
+        <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10" />
+                <path d="M12 20v-8" />
+                <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+        </span>
+        <span class="logo-text">Balibima <small class="logo-sub">बाली बीमा</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="soil.html">Soil &amp; Harvest</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#calculator">Subsidy Calculator</a>
+        <a href="index.html#how-it-works">How It Works</a>
+    </nav>
+    <div class="header-register" id="headerAuthBtn">
+        <a class="btn secondary sm" href="login.html" id="navLoginLink">Login</a>
+        <a class="btn sm" href="register.html">Register</a>
+    </div>
+</header>
+
+<main>
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="badge-tag">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+            <span>LICT HACKATHON 2026 • AGRICULTURE &amp; FOOD SYSTEM TRACK</span>
+        </div>
+        <h1>Empowering Nepali Agriculture with<br><span>Digital Climate Resilience</span></h1>
+        <p>
+            Balibima (बाली बीमा) is built to secure the livelihood of smallholder farmers across Nepal. 
+            The system supports parcel document review, mutually scheduled field visits, source-based subsidy estimates, and authorized claim decisions.
+        </p>
+        <div class="about-hero-actions">
+            <a class="btn" href="apply.html">
+                <span>Apply for Coverage</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
+            <a class="btn secondary" href="index.html#calculator">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="16" height="20" x="4" y="2" rx="2"/>
+                    <line x1="8" x2="16" y1="6" y2="6"/>
+                    <path d="M16 10h.01"/>
+                    <path d="M12 10h.01"/>
+                    <path d="M8 10h.01"/>
+                    <path d="M12 14h.01"/>
+                    <path d="M8 14h.01"/>
+                    <path d="M12 18h.01"/>
+                    <path d="M8 18h.01"/>
+                </svg>
+                <span>Calculate Subsidy</span>
+            </a>
+            <a class="btn light" href="dashboard.html">
+                <span>Farmer Dashboard</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Key Metrics Ribbon -->
+    <section class="stats-bar">
+        <div class="stats-item">
+            <div class="stats-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="6"/>
+                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stats-num">Source-based</div>
+                <div class="stats-label">Subsidy estimates</div>
+            </div>
+        </div>
+        <div class="stats-item">
+            <div class="stats-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                    <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stats-num">Manual</div>
+                <div class="stats-label">Parcel review</div>
+            </div>
+        </div>
+        <div class="stats-item">
+            <div class="stats-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stats-num">Mutual</div>
+                <div class="stats-label">Field visit agreement</div>
+            </div>
+        </div>
+        <div class="stats-item">
+            <div class="stats-icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+            </div>
+            <div>
+                <div class="stats-num">Private</div>
+                <div class="stats-label">Document access</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-tag">CORE PURPOSE</span>
+            <h2>Our Mission &amp; Vision</h2>
+            <p>Building a resilient foundation for the hands that feed the nation.</p>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <h3>
+                    <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m10 15 5-3-5-3v6Z"/>
+                    </svg>
+                    Our Mission
+                </h3>
+                <p>
+                    To give farmers a clear application and review process. Insurance eligibility, subsidy entitlement, and compensation remain subject to authorized decisions.
+                </p>
+            </div>
+            <div class="mission-card">
+                <h3>
+                    <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    Our Vision
+                </h3>
+                <p>
+                    To create an agricultural economy where extreme weather events no longer threaten a farming household's survival. By combining modern geospatial mapping with transparent underwriter review, we envision a future where 100% of cultivated land in Nepal is insured and verified against climate shocks.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section class="section bg-light">
+        <div class="section-header">
+            <span class="section-tag">THE PROBLEM WE SOLVE</span>
+            <h2>Why Nepal Needs Balibima</h2>
+            <p>Farmers need clear application, land verification, inspection, and policy review steps.</p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>Unpredictable Monsoons &amp; Flash Floods</h4>
+                    <p>Annual river overflows in the Terai and unseasonal autumn downpours regularly destroy ready-to-harvest paddy fields, leaving farmers with total yield failure.</p>
+                </div>
+            </div>
+
+            <div class="problem-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <line x1="9" y1="15" x2="15" y2="15"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>Months of Paperwork &amp; Bureaucracy</h4>
+                    <p>Filing traditional claims requires traveling to district centers, gathering physical stamps from municipal officers, and waiting 4 to 8 months for adjuster verification.</p>
+                </div>
+            </div>
+
+            <div class="problem-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                        <line x1="9" y1="3" x2="9" y2="18"/>
+                        <line x1="15" y1="6" x2="15" y2="21"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>Lack of Land Boundary Precision</h4>
+                    <p>Traditional policies rely on vague handwritten descriptions. Without GIS coordinates, surveyors struggle to locate remote hill terraces or settle multi-plot boundary disputes.</p>
+                </div>
+            </div>
+
+            <div class="problem-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h4>Devastating Debt Cycles</h4>
+                    <p>Unable to recover their initial investment in seeds, fertilizers, and irrigation, smallholder farmers often resort to informal high-interest money lenders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Innovations Section -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-tag">TECHNOLOGY &amp; DESIGN</span>
+            <h2>How Balibima Bridges the Gap</h2>
+            <p>Balibima demonstrates a crop insurance application workflow with parcel mapping and human review.</p>
+        </div>
+
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                        <line x1="9" y1="3" x2="9" y2="18" />
+                        <line x1="15" y1="6" x2="15" y2="21" />
+                    </svg>
+                </div>
+                <h4>GIS Land Parcel Plotting</h4>
+                <p>Interactive map plotting computes field boundaries in real time, converting coordinate vertices directly into Nepali units (Ropani, Bigha, Katha, and square meters).</p>
+            </div>
+
+            <div class="solution-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="6"/>
+                        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                    </svg>
+                </div>
+                <h4>Source-based subsidy estimates</h4>
+                <p>Estimates use current program rules entered by an administrator with the source and effective dates. No rate is assumed when a rule is unavailable.</p>
+            </div>
+
+            <div class="solution-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                        <circle cx="9" cy="9" r="2"/>
+                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                    </svg>
+                </div>
+                <h4>Photo Damage Verification</h4>
+                <p>Farmers can submit crop damage reports and photos for authorized review. Photo uploads do not verify a loss or guarantee a claim decision.</p>
+            </div>
+
+            <div class="solution-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <h4>Admin Adjudication Portal</h4>
+                <p>Authorized staff can review parcel evidence, application documents, and claim details. This demonstration is not connected to an insurer and does not issue settlements.</p>
+            </div>
+
+            <div class="solution-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </div>
+                <h4>High-Contrast Dark Mode</h4>
+                <p>A built-in dark theme protects farmer battery life in low-power rural environments and enables comfortable readability under varying outdoor sunlight conditions.</p>
+            </div>
+
+            <div class="solution-card">
+                <div class="icon-box">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20"/>
+                        <path d="m17 5-5-3-5 3"/>
+                        <path d="m17 19-5 3-5-3"/>
+                    </svg>
+                </div>
+                <h4>Zero-Dependency Resilience</h4>
+                <p>Runs entirely client-side using pure HTML5, CSS3, vanilla JavaScript, and browser LocalStorage. Includes offline canvas fallbacks for low-connectivity regions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Banner -->
+    <section class="banner">
+        <h2>Ready to secure your harvest?</h2>
+        <p>Explore our transparent crop insurance schemes and calculate your subsidized premium today.</p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <a class="btn light" href="register.html">
+                <span>Create Farmer Account</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
+            <a class="btn secondary" href="login.html" style="background:transparent; border-color:white; color:white;">
+                <span>Login to Demo</span>
+            </a>
+        </div>
+    </section>
+</main>
+
+<!-- Comprehensive Footer -->
+<footer class="footer-main">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo" style="margin-bottom:14px;">
+                <span class="logo-icon" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 20h10" />
+                        <path d="M12 20v-8" />
+                        <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                        <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+                    </svg>
+                </span>
+                <span class="logo-text" style="color:white;">Balibima <small class="logo-sub" style="color:#b2ddb6;">बाली बीमा</small></span>
+            </div>
+            <p>Supporting crop insurance workflows with manual land review, field inspections, and sourced subsidy estimates.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="soil.html">Soil Quality &amp; Harvest Lab</a></li>
+                <li><a href="about.html">About Balibima</a></li>
+                <li><a href="index.html#services">Our Services</a></li>
+                <li><a href="index.html#calculator">Subsidy Calculator</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Farmer Portal</h4>
+            <ul class="footer-links">
+                <li><a href="apply.html">Apply for Insurance</a></li>
+                <li><a href="claim.html">Report Crop Damage</a></li>
+                <li><a href="soil.html">Soil &amp; Harvest Advisor</a></li>
+                <li><a href="dashboard.html">Farmer Dashboard</a></li>
+                <li><a href="admin.html">Admin Adjudication</a></li>
+                <li><a href="login.html">Farmer Sign In</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Hackathon Project</h4>
+            <div class="footer-contact-item">
+                <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>LICT Intra-College Hackathon 2026</span>
+            </div>
+            <div class="footer-contact-item">
+                <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span>Agriculture &amp; Food System Track</span>
+            </div>
+            <div class="footer-contact-item">
+                <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Developed by Team CodeNova</span>
+            </div>
+            <div class="footer-contact-item">
+                <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>Evaluation Date: October 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Balibima • Digital Agricultural Insurance Platform. Built for LICT Hackathon.</p>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </div>
+</footer>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstration Policy | Balibima</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="payment.css">
+    <link rel="stylesheet" href="policy.css">
+</head>
+<body>
+<header><a class="logo" href="dashboard.html">Balibima <small class="logo-sub">à¤¬à¤¾à¤²à¥€ à¤¬à¥€à¤®à¤¾</small></a><nav><a href="dashboard.html">Dashboard</a><a href="about.html">About Us</a></nav><div class="header-register"><button class="btn secondary sm" onclick="logout()">Logout</button></div></header>
+<main class="demo-payment-page">
+    <p class="eyebrow">DEMONSTRATION DOCUMENT</p><h1>Crop insurance policy details</h1>
+    <p class="demo-disclosure"><b>DEMONSTRATION ONLY — NOT A VALID INSURANCE POLICY.</b> This non-binding document is not issued by a licensed insurer and does not establish real insurance coverage.</p>
+    <p id="policyMessage" role="status" aria-live="polite">Loading policy details…</p>
+    <section class="payment-card" id="policyCard" hidden>
+        <h2 id="policyReference"></h2>
+        <dl id="policyDetails"></dl>
+        <div class="policy-actions">
+            <button type="button" class="btn" id="downloadPolicy">Download Demo Policy (PDF)</button>
+            <a class="btn secondary" id="viewPaymentReceipt">View Payment Receipt</a>
+            <a class="btn secondary" href="dashboard.html">Return to Dashboard</a>
+        </div>
+        <h3>Conditions summary</h3><p id="policyConditions"></p>
+    </section>
+</main>
+<footer><p>Balibima · Demonstration only</p><small>No licensed insurance coverage is created by this document.</small></footer>
+<script src="api.js"></script><script src="app.js"></script><script src="policy.js"></script>
+</body>
+</html>

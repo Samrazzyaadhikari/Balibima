@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Balibima</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <a class="logo" href="index.html">
+        <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10" />
+                <path d="M12 20v-8" />
+                <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+        </span>
+        <span class="logo-text">Balibima <small class="logo-sub">बाली बीमा</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="soil.html">Soil &amp; Harvest</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#services">Services</a>
+    </nav>
+    <div class="header-register">
+        <a class="btn sm" href="register.html">Register</a>
+    </div>
+</header>
+
+<main class="form-container">
+    <h1>Welcome Back!</h1>
+    <p>Login to your Balibima account to manage policies and claims.</p>
+
+    <div id="authStatusAlert" class="auth-alert" style="display:none;"></div>
+
+    <form id="loginForm">
+        <label for="loginPhone">Phone Number *</label>
+        <input id="loginPhone" name="phone" required placeholder="e.g. 9841234567" autocomplete="username">
+
+        <label for="loginPassword">Password *</label>
+        <div class="password-input-wrapper">
+            <input id="loginPassword" name="password" type="password" required placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Toggle password visibility" title="Show or hide password">
+                <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+        </div>
+
+        <button id="loginSubmitBtn" class="btn full" type="submit">
+            <span>Login to Balibima</span>
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+        </button>
+        <p id="loginMessage"></p>
+    </form>
+
+    <p style="text-align:center;">Don't have an account? <a href="register.html" style="font-weight:bold; color:var(--green);">Create an account</a></p>
+</main>
+<footer>
+    <p>© 2026 Balibima | Agriculture & Food System Hackathon</p>
+    <small>Prototype only. Actual insurance terms must be confirmed with an authorized insurer.</small>
+</footer>
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

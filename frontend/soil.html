@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Quality Tester &amp; Crop Harvest Advisor | Balibima</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <a class="logo" href="index.html">
+        <span class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 20h10" />
+                <path d="M12 20v-8" />
+                <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+        </span>
+        <span class="logo-text">Balibima <small class="logo-sub">बाली बीमा</small></span>
+    </a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="soil.html" class="active">Soil &amp; Harvest</a>
+        <a href="apply.html">Apply Insurance</a>
+        <a href="claim.html">Report Damage</a>
+        <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <div class="header-register" id="headerUserActions">
+        <a class="btn secondary" href="login.html">Login</a>
+        <a class="btn" href="register.html">Register</a>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Banner -->
+    <section class="soil-hero">
+        <div class="badge-tag">
+            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"/>
+                <path d="m17 5-5-3-5 3"/>
+                <path d="m17 19-5 3-5-3"/>
+            </svg>
+            <span>SMART AGRONOMY • SOIL &amp; HARVEST INTELLIGENCE</span>
+        </div>
+        <h1>Soil Quality Testing &amp;<br><span>Crop Harvest Advisor</span></h1>
+        <p>
+            Test your farm's soil pH, texture, organic matter, and NPK nutrient balance to generate custom fertilizer plans, and discover exactly which crops should be harvested right now across Nepal's agro-ecological zones.
+        </p>
+
+        <!-- Tool Navigation Tabs -->
+        <div class="tool-tab-nav">
+            <button type="button" class="tool-tab-btn active" data-tab="soil" onclick="switchSoilHarvestTab('soil')">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20"/>
+                    <path d="m17 5-5-3-5 3"/>
+                    <path d="m17 19-5 3-5-3"/>
+                </svg>
+                <span>1. Soil Quality &amp; Fertility Tester</span>
+            </button>
+            <button type="button" class="tool-tab-btn" data-tab="harvest" onclick="switchSoilHarvestTab('harvest')">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>2. Which Crops Should Be Harvested</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 1: SOIL QUALITY & FERTILITY TESTER
+         ========================================================= -->
+    <section class="section tool-panel active" id="tab-soil">
+        <div class="section-intro">
+            <p class="tag">AGRONOMIC SOIL LAB</p>
+            <h2>Test Your Farm Soil Quality &amp; Nutrient Health</h2>
+            <p class="section-desc">Enter your field's soil parameters or select a regional preset to compute your Soil Health Index, nutrient diagnosis, amendment dosage, and ideal crop harvest pairings.</p>
+        </div>
+
+        <div class="tool-layout-grid">
+            <!-- Left: Soil Inputs Card -->
+            <div class="tool-input-card">
+                <h3 style="color:var(--dark-green); margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+                    <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>
+                    </svg>
+                    <span>Soil Test Parameters</span>
+                </h3>
+
+                <!-- Regional Presets -->
+                <div style="margin-bottom:20px;">
+                    <span style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.4px;">Nepal Regional Soil Presets:</span>
+                    <div class="sample-preset-row" style="margin-top:8px;">
+                        <button type="button" class="sample-chip" onclick="loadSoilPreset('chitwan')">Chitwan Valley</button>
+                        <button type="button" class="sample-chip" onclick="loadSoilPreset('kathmandu')">Kathmandu Valley</button>
+                        <button type="button" class="sample-chip" onclick="loadSoilPreset('rupandehi')">Rupandehi Terai</button>
+                        <button type="button" class="sample-chip" onclick="loadSoilPreset('pokhara')">Pokhara Hill Terrace</button>
+                        <button type="button" class="sample-chip" onclick="loadSoilPreset('morang')">Morang Plains</button>
+                        <button type="button" class="sample-chip" onclick="loadSoilPreset('jumla')">Jumla High Mountain</button>
+                    </div>
+                </div>
+
+                <form id="soilTestForm">
+                    <div style="margin-bottom:14px;">
+                        <label for="soilPlotName">Plot / Field Label (Optional)</label>
+                        <input type="text" id="soilPlotName" placeholder="e.g., South Khet Block A - Bharatpur">
+                    </div>
+
+                    <!-- pH Slider -->
+                    <div style="margin-bottom:18px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                            <label for="soilPhInput" style="margin:0;">Soil pH Level (माटोको पिएच) *</label>
+                            <input type="number" id="soilPhInput" value="6.5" min="4.0" max="9.0" step="0.1" style="width:80px; padding:5px 8px; text-align:center; font-weight:700;" oninput="syncSoilPh(this.value, 'input')">
+                        </div>
+                        <input type="range" id="soilPhSlider" min="4.0" max="9.0" step="0.1" value="6.5" style="width:100%; accent-color:var(--green);" oninput="syncSoilPh(this.value, 'slider')">
+                        <div class="ph-scale-labels">
+                            <span style="color:#dc2626;">Acidic (&lt; 6.0)</span>
+                            <span style="color:var(--green); font-weight:700;">Optimal (6.0 - 7.2)</span>
+                            <span style="color:#2563eb;">Alkaline (&gt; 7.5)</span>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                        <div>
+                            <label for="soilTypeSelect">Soil Texture / Type</label>
+                            <select id="soilTypeSelect" onchange="updateSoilAssessment()">
+                                <option value="alluvial">Alluvial Loam (दोमट माटो)</option>
+                                <option value="clay_loam">Clay Loam (चिम्ट्याइलो माटो)</option>
+                                <option value="silt_loam">Silt Loam (पाँगो माटो)</option>
+                                <option value="red_loam">Red Terrace Loam (रातो माटो)</option>
+                                <option value="sandy_loam">Sandy Loam (बलौटे माटो)</option>
+                                <option value="mountain_silt">Mountain Gravelly Silt (हिमाली माटो)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="soilOrganicSelect">Organic Matter (प्राङ्गारिक पदार्थ)</label>
+                            <select id="soilOrganicSelect" onchange="updateSoilAssessment()">
+                                <option value="high">High (&gt; 2.5% Humus)</option>
+                                <option value="medium" selected>Medium (1.5% - 2.5%)</option>
+                                <option value="low">Low (&lt; 1.5% Depleted)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px;">
+                        <div>
+                            <label for="soilNSelect" style="font-size:12px;">Nitrogen (N)</label>
+                            <select id="soilNSelect" onchange="updateSoilAssessment()">
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="soilPSelect" style="font-size:12px;">Phosphorus (P)</label>
+                            <select id="soilPSelect" onchange="updateSoilAssessment()">
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="soilKSelect" style="font-size:12px;">Potassium (K)</label>
+                            <select id="soilKSelect" onchange="updateSoilAssessment()">
+                                <option value="high">High</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+                        <div>
+                            <label for="soilDrainageSelect">Field Moisture &amp; Drainage</label>
+                            <select id="soilDrainageSelect" onchange="updateSoilAssessment()">
+                                <option value="well">Well-Drained (उत्तम निकास)</option>
+                                <option value="moderate">Moderate Drainage</option>
+                                <option value="poor">Waterlogged / Poor (सिमसार)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="soilRegionSelect">Agro-Ecological Zone</label>
+                            <select id="soilRegionSelect" onchange="updateSoilAssessment()">
+                                <option value="terai">Terai Plains (&lt; 300m)</option>
+                                <option value="hills">Mid-Hills &amp; Valleys (300-2000m)</option>
+                                <option value="mountain">High Mountains (&gt; 2000m)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <button type="submit" class="btn" style="flex:1; display:inline-flex; align-items:center; justify-content:center; gap:8px;">
+                            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                            <span>Save Soil Quality Report</span>
+                        </button>
+                        <button type="button" class="btn secondary" onclick="loadSoilPreset('chitwan')">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right: Soil Quality Assessment Results -->
+            <div>
+                <div class="soil-score-badge">
+                    <div>
+                        <span style="font-size:12px; font-weight:700; color:var(--dark-green); text-transform:uppercase; letter-spacing:0.4px;">Overall Soil Health Index</span>
+                        <h2 id="soilScoreNum" style="color:var(--dark-green); margin:2px 0; font-size:32px;">88/100</h2>
+                        <b id="soilScoreLabel" style="font-size:14px; color:var(--green);">Grade A: Optimal Agricultural Soil (उत्कृष्ट माटो)</b>
+                    </div>
+                    <div style="text-align:right;">
+                        <span id="soilGradeBadge" class="tag" style="background:var(--green); color:white; border:none; margin:0; font-size:13px; padding:6px 14px;">Grade A</span>
+                        <div style="margin-top:8px; font-size:12px; color:var(--muted);" id="soilRegionLabel">Terai Lowlands</div>
+                    </div>
+                </div>
+
+                <!-- Nutrient Status Breakdown -->
+                <div class="soil-nutrient-grid" id="soilNutrientGrid">
+                    <!-- Populated dynamically by app.js -->
+                </div>
+
+                <div class="card" style="margin-bottom:20px; text-align:left;">
+                    <h4 style="color:var(--dark-green); font-size:15px; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                        <svg class="icon icon-xs text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                        </svg>
+                        <span>Soil Chemistry &amp; Acidity Diagnosis</span>
+                    </h4>
+                    <p id="soilPhStatus" style="font-size:13.5px; color:var(--muted); line-height:1.6; margin-bottom:14px;">
+                        Near-Neutral / Optimal (pH 6.5) — Maximum nutrient availability for major crops.
+                    </p>
+
+                    <h4 style="color:var(--dark-green); font-size:15px; margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+                        <svg class="icon icon-xs text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <span>Recommended Soil Amendment &amp; Fertilizer Plan</span>
+                    </h4>
+                    <p id="soilAmendmentPlan" style="font-size:13.5px; color:var(--text); line-height:1.6; margin:0;">
+                        Maintain soil structure with balanced fertilizer (DAP + MOP + Urea) and 1,000 kg well-rotted FYM/compost per Ropani.
+                    </p>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+                    <h3 style="color:var(--dark-green); font-size:18px; margin:0;">Best Crops for This Soil &amp; When to Harvest:</h3>
+                    <button type="button" class="btn sm secondary" onclick="switchSoilHarvestTab('harvest')">
+                        Open Full Harvest Calendar
+                    </button>
+                </div>
+                <div class="crop-rec-grid" id="cropRecCardsContainer">
+                    <!-- Populated dynamically by app.js -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Saved Soil Test History -->
+        <div class="soil-records-section">
+            <div class="section-header-flex">
+                <div>
+                    <h3 style="color:var(--dark-green); font-size:20px; margin-bottom:4px;">Saved Soil Quality Test History</h3>
+                    <p style="color:var(--muted); font-size:13.5px; margin:0;">Compare soil quality scores across your farm plots and track fertility improvements over time.</p>
+                </div>
+                <button type="button" class="btn secondary sm" onclick="clearAllSoilHistory()">Clear History</button>
+            </div>
+            <div id="soilHistoryContainer" class="soil-history-grid"></div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: WHICH CROPS SHOULD BE HARVESTED (HARVEST ADVISOR)
+         ========================================================= -->
+    <section class="section tool-panel" id="tab-harvest">
+        <div class="section-intro">
+            <p class="tag">SEASONAL HARVEST INTELLIGENCE</p>
+            <h2>Which Crops Should Be Harvested &amp; Maturity Guide</h2>
+            <p class="section-desc">Check which crops are ready for harvest right now based on Nepal's agricultural calendar, calculate exact harvest dates from your sowing date, and verify field maturity signs before cutting.</p>
+        </div>
+
+        <!-- 1. Seasonal / Monthly "Which Crops to Harvest" Selector -->
+        <div class="harvest-filter-bar">
+            <div class="harvest-filter-group">
+                <label for="harvestSeasonSelect">Select Harvest Season / Nepali Months:</label>
+                <select id="harvestSeasonSelect" onchange="renderSeasonalHarvestCrops()">
+                    <option value="autumn" selected>Autumn Peak Harvest • Kartik - Mangsir (Oct - Dec)</option>
+                    <option value="winter">Winter Harvest • Poush - Magh (Dec - Feb)</option>
+                    <option value="spring">Spring Harvest • Falgun - Baisakh (Feb - May)</option>
+                    <option value="summer">Summer / Monsoon Harvest • Jestha - Asoj (May - Oct)</option>
+                    <option value="all">View All Major Nepali Crops (Full Year)</option>
+                </select>
+            </div>
+            <div class="harvest-filter-group">
+                <label for="harvestZoneSelect">Filter by Agro-Ecological Zone:</label>
+                <select id="harvestZoneSelect" onchange="renderSeasonalHarvestCrops()">
+                    <option value="all" selected>All Regions (Terai, Hills &amp; Mountains)</option>
+                    <option value="terai">Terai Plains (&lt; 300m)</option>
+                    <option value="hills">Mid-Hills &amp; Valleys (300m - 2,000m)</option>
+                    <option value="mountain">High Mountains (&gt; 2,000m)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Dynamic Seasonal Harvest Ready Cards -->
+        <div id="seasonalHarvestGrid" class="harvest-guide-grid">
+            <!-- Populated dynamically by app.js -->
+        </div>
+
+        <!-- 2. Interactive Crop Harvest Date & Maturity Calculator -->
+        <div style="margin-top:55px; padding-top:45px; border-top:1px solid var(--border);">
+            <div class="section-intro">
+                <p class="tag">MATURITY DATE CALCULATOR</p>
+                <h2>Calculate Exact Harvest Date &amp; Readiness</h2>
+                <p class="section-desc">Enter your crop, sowing date, and elevation zone to see how many days remain until harvest and the exact physical maturity checklist to inspect in your field.</p>
+            </div>
+
+            <div class="tool-layout-grid">
+                <!-- Left: Harvest Maturity Calculator Form -->
+                <div class="tool-input-card">
+                    <h3 style="color:var(--dark-green); margin-bottom:16px; display:flex; align-items:center; gap:8px;">
+                        <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Crop Sowing &amp; Maturity Details</span>
+                    </h3>
+
+                    <form id="harvestCalcForm" onsubmit="event.preventDefault(); calculateHarvestMaturity();">
+                        <div style="margin-bottom:16px;">
+                            <label for="harvestCropSelect">Select Crop (बाली छान्नुहोस्) *</label>
+                            <select id="harvestCropSelect" onchange="calculateHarvestMaturity()">
+                                <option value="rice">Paddy / Rice (धान - Sabitri, Radha-4, Khumal-4)</option>
+                                <option value="wheat">Wheat (गहुँ - Gautam, Vijay, WK-1204)</option>
+                                <option value="maize">Maize / Corn (मकै - Rampur Composite, Manakamana-3)</option>
+                                <option value="mustard">Mustard / Tori (तोरी - Pragati, Unnati)</option>
+                                <option value="potato">Potato (आलु - Janakdev, Kufri Jyoti)</option>
+                                <option value="millet">Finger Millet / Kodo (कोदो - Kabre Kodo, Dalle)</option>
+                                <option value="lentil">Lentil / Musuro (मुसुरो - Simal, Khajura)</option>
+                                <option value="sugarcane">Sugarcane (उखु - Co-0238, Jeetpur)</option>
+                                <option value="cardamom">Large Cardamom (अलैंची - Ramsai, Golshai)</option>
+                                <option value="vegetables">Cauliflower &amp; Cabbage (काउली / बन्दा)</option>
+                            </select>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+                            <div>
+                                <label for="harvestSowingDate">Sowing / Transplanting Date *</label>
+                                <input type="date" id="harvestSowingDate" onchange="calculateHarvestMaturity()">
+                            </div>
+                            <div>
+                                <label for="harvestVarietyDuration">Variety Maturity Type</label>
+                                <select id="harvestVarietyDuration" onchange="calculateHarvestMaturity()">
+                                    <option value="early">Early / Short Duration</option>
+                                    <option value="medium" selected>Standard / Medium Duration</option>
+                                    <option value="late">Late / Long Duration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:20px;">
+                            <label for="harvestCalcZone">Farm Elevation Zone</label>
+                            <select id="harvestCalcZone" onchange="calculateHarvestMaturity()">
+                                <option value="terai">Terai Lowlands (&lt; 300m — Warm, Faster Ripening)</option>
+                                <option value="hills">Mid-Hills (300m - 2,000m — Moderate Climate)</option>
+                                <option value="mountain">High Mountains (&gt; 2,000m — Cool, Extended Maturity)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn full" style="display:inline-flex; align-items:center; justify-content:center; gap:8px;">
+                            <svg class="icon icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <span>Check Harvest Readiness &amp; Maturity Window</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right: Harvest Maturity Calculation Output -->
+                <div id="harvestCalcResult">
+                    <!-- Populated dynamically by app.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom Call to Action -->
+    <section class="banner">
+        <h2>Protect your soil investment and harvest yield against climate disasters.</h2>
+        <p>Subsidy estimates are available only when an administrator has configured a current sourced program rule.</p>
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <a class="btn light" href="apply.html">
+                <span>Apply for Crop Insurance</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
+            <a class="btn secondary" href="dashboard.html" style="background:transparent; border-color:white; color:white;">
+                <span>Go to Farmer Dashboard</span>
+            </a>
+        </div>
+    </section>
+</main>
+
+<!-- Comprehensive Footer -->
+<footer class="footer-main">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <div class="logo" style="margin-bottom:14px;">
+                <span class="logo-icon" style="background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:white;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 20h10" />
+                        <path d="M12 20v-8" />
+                        <path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8Z" fill="currentColor" fill-opacity="0.2" />
+                        <path d="M12 15c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6Z" fill="currentColor" fill-opacity="0.2" />
+                    </svg>
+                </span>
+                <span class="logo-text" style="color:white;">Balibima <small class="logo-sub" style="color:#b2ddb6;">बाली बीमा</small></span>
+            </div>
+            <p>Supporting agriculture workflows with soil information, field inspections, and sourced subsidy estimates.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="soil.html">Soil Quality &amp; Harvest Lab</a></li>
+                <li><a href="about.html">About Balibima</a></li>
+                <li><a href="index.html#services">Our Services</a></li>
+                <li><a href="index.html#calculator">Subsidy Calculator</a></li>
+                <li><a href="index.html#how-it-works">How It Works</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Farmer Portal</h4>
+            <ul class="footer-links">
+                <li><a href="apply.html">Apply for Insurance</a></li>
+                <li><a href="claim.html">Report Crop Damage</a></li>
+                <li><a href="soil.html">Soil &amp; Harvest Advisor</a></li>
+                <li><a href="dashboard.html">Farmer Dashboard</a></li>
+                <li><a href="admin.html">Admin Adjudication</a></li>
+                <li><a href="login.html">Farmer Sign In</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Hackathon Project</h4>
+            <div class="footer-contact-item">
+                <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/>
+                    <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>LICT Intra-College Hackathon 2026<br>Theme: Agriculture &amp; Food System</span>
+            </div>
+            <div class="footer-contact-item">
+                <svg class="icon icon-sm text-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <span>Demo Helpline: 9841234567</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Balibima • Team CodeNova • LICT Hackathon 2026</p>
+        <small style="color:#8ba590;">Prototype demonstration. Actual insurance terms subject to authorized insurers under Nepal Insurance Authority.</small>
+    </div>
+</footer>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

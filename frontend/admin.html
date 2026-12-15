@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Administration | CodeNova</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body class="admin-page">
+    <header class="admin-header">
+        <a class="logo" href="index.html">CodeNova <small>Insurance administration</small></a>
+        <div class="admin-user header-register">
+            <span id="staffName">Insurance staff</span>
+            <button class="btn secondary sm" onclick="logout()">Log out</button>
+        </div>
+    </header>
+    <div class="admin-layout">
+        <aside class="admin-sidebar" aria-label="Insurance administration">
+            <p class="admin-sidebar-title">WORKSPACE</p>
+            <a href="#overview" data-admin-nav="overview" class="active">Overview</a>
+            <a href="#applications" data-admin-nav="applications">Applications</a>
+            <a href="#policies" data-admin-nav="policies">Policies</a>
+            <a href="#claims" data-admin-nav="claims">Damage claims</a>
+            <a href="#farmers" data-admin-nav="farmers">Farmers</a>
+            <a href="#products" data-admin-nav="products" hidden>Insurance products</a>
+            <a href="#reports" data-admin-nav="reports">Reports &amp; exports</a>
+            <a href="#audit" data-admin-nav="audit">Audit history</a>
+            <a href="workflows.html">Land, inspections &amp; OCR / भूमि</a>
+            <div class="admin-sidebar-note">Manual damage assessment only; AI-based assessment is not implemented. Eligibility and compensation depend on recorded policy terms and authorized decisions.</div>
+        </aside>
+        <main class="admin-main">
+            <div id="adminMessage" class="admin-message" role="status" hidden></div>
+            <section data-admin-section="overview">
+                <div class="admin-heading">
+                    <div><p class="eyebrow">INSURANCE OPERATIONS</p><h1>Overview</h1><p>Live statistics from the CodeNova insurance database.</p></div>
+                </div>
+                <div id="overviewCards" class="admin-cards" aria-live="polite"></div>
+                <div class="admin-overview-grid">
+                    <section class="admin-panel"><h2>Monthly applications &amp; claims</h2>
+                        <div class="chart-legend"><span><i class="trend-apps"></i>Applications</span><span><i class="trend-claims"></i>Claims</span></div>
+                        <div id="trendChart" class="trend-chart"></div>
+                    </section>
+                    <section class="admin-panel"><h2>Recent activity</h2><ul id="recentActivity" class="activity-list"></ul></section>
+                </div>
+            </section>
+
+            <section data-admin-section="applications" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">COVERAGE REQUESTS</p><h1>Insurance applications</h1><p>Review farmer submissions and record policy terms before approval.</p></div></div>
+                <form id="appFilters" class="admin-filters">
+                    <input id="appSearch" placeholder="Search farmer, ID, crop or location" aria-label="Search applications">
+                    <select id="appStatus"><option value="">All statuses</option><option value="SUBMITTED">Submitted</option><option value="UNDER_REVIEW">Under review</option><option value="ADDITIONAL_INFORMATION_REQUIRED">Additional information required</option><option value="APPROVED_AWAITING_PAYMENT">Approved — awaiting payment</option><option value="PAID_AWAITING_ISSUANCE">Paid — awaiting issuance</option><option value="ACTIVE">Active demo policy</option><option value="REJECTED">Rejected</option><option value="EXPIRED">Expired</option></select>
+                    <input id="appCrop" placeholder="Crop">
+                    <input id="appLocation" placeholder="Location">
+                    <label>From <input id="appStart" type="date"></label>
+                    <label>To <input id="appEnd" type="date"></label>
+                    <button class="btn sm">Apply filters</button>
+                </form>
+                <div id="applicationsTable" class="admin-panel"></div><div id="applicationsPager" class="admin-pager"></div>
+            </section>
+
+            <section data-admin-section="policies" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">ISSUED DEMONSTRATION RECORDS</p><h1>Insurance policies</h1><p>Only issued demonstration policy records appear here. They are non-binding and are not valid insurance policies.</p></div></div>
+                <form id="policyFilters" class="admin-filters">
+                    <input id="policySearch" placeholder="Search farmer, policy, crop or location" aria-label="Search policies">
+                    <button class="btn sm">Search policies</button>
+                </form>
+                <div id="policiesTable" class="admin-panel"></div><div id="policiesPager" class="admin-pager"></div>
+            </section>
+
+            <section data-admin-section="claims" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">LOSS ASSESSMENT</p><h1>Crop damage claims</h1><p>Record reported and verified damage separately. Proposed compensation remains an estimate until approved.</p></div></div>
+                <form id="claimFilters" class="admin-filters">
+                    <input id="claimSearch" placeholder="Search farmer, claim or application" aria-label="Search claims">
+                    <select id="claimStatus"><option value="">All statuses</option><option>pending</option><option>under_review</option><option>inspection_required</option><option>approved</option><option>rejected</option><option>resolved</option></select>
+                    <input id="claimCause" placeholder="Damage cause">
+                    <label>From <input id="claimStart" type="date"></label>
+                    <label>To <input id="claimEnd" type="date"></label>
+                    <button class="btn sm">Apply filters</button>
+                </form>
+                <div id="claimsTable" class="admin-panel"></div><div id="claimsPager" class="admin-pager"></div>
+            </section>
+
+            <section data-admin-section="farmers" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">ACCOUNT &amp; VERIFICATION</p><h1>Farmers</h1><p>Review identity verification and account access. Admin-only controls are not available to insurance officers.</p></div></div>
+                <form id="farmerFilters" class="admin-filters">
+                    <input id="farmerSearch" placeholder="Search farmer, phone or email" aria-label="Search farmers">
+                    <select id="farmerStatus"><option value="">All verification statuses</option><option>pending</option><option>verified</option><option>rejected</option></select>
+                    <select id="farmerActive"><option value="">All account states</option><option value="true">Active accounts</option><option value="false">Inactive accounts</option></select>
+                    <button class="btn sm">Search farmers</button>
+                </form>
+                <div id="farmersTable" class="admin-panel"></div><div id="farmersPager" class="admin-pager"></div>
+            </section>
+
+            <section data-admin-section="products" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">DEMONSTRATION PRODUCT RULES</p><h1>Insurance products</h1><p>Configure the single fictional Balibima demo provider. Rates shown to farmers are estimates and are not licensed insurer terms or official government subsidy rates.</p></div></div>
+                <form id="insuranceProductForm" class="admin-panel grid-form">
+                    <input type="hidden" name="product_id">
+                    <label>Product name<input name="name" required minlength="2" maxlength="160"></label>
+                    <label>Crop name<input name="crop_name" required minlength="2" maxlength="100" placeholder="Rice / Paddy"></label>
+                    <label>Premium calculation<select name="premium_type"><option value="percentage">Percentage of crop value</option><option value="per_area">Amount per area unit</option><option value="fixed">Fixed amount</option></select></label>
+                    <label>Rate<input name="rate" type="number" min="0" max="100" step="any" required></label>
+                    <label>Area unit (per-area products)<select name="area_unit"><option>Ropani</option><option>Bigha</option><option>Katha</option><option>Hectare</option></select></label>
+                    <label>Premium cap (optional NPR)<input name="cap" type="number" min="0" step="any"></label>
+                    <label class="full">Configured subsidy rule<select name="subsidy_rule_id" id="insuranceProductSubsidy"><option value="">No subsidy rule</option></select></label>
+                    <label>Effective from<input name="starts_on" type="date" required></label>
+                    <label>Effective to (optional)<input name="ends_on" type="date"></label>
+                    <label><span><input name="is_active" type="checkbox" checked> Active</span></label>
+                    <p class="hint full">A subsidy rule using the “insurance premium” basis applies to the gross premium. Prototype assumptions must be labeled as unverified and remain estimates until eligibility is confirmed.</p>
+                    <div class="full admin-form-actions"><button class="btn" type="submit" id="saveInsuranceProduct">Create product</button><button class="btn secondary" type="button" id="resetInsuranceProduct">Clear form</button></div>
+                </form>
+                <div id="insuranceProductsTable" class="admin-panel" aria-live="polite"></div>
+            </section>
+
+            <section data-admin-section="reports" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">DATABASE REPORTS</p><h1>Reports &amp; exports</h1><p>Choose a date range to summarize stored application and claim records.</p></div></div>
+                <form id="reportForm" class="admin-filters">
+                    <label>From <input id="reportStart" type="date"></label>
+                    <label>To <input id="reportEnd" type="date"></label>
+                    <button class="btn sm">Generate report</button>
+                    <button type="button" class="btn secondary sm" id="exportReports">Export CSV</button>
+                </form>
+                <div id="reportSummary" class="admin-cards"></div>
+                <div id="reportBreakdown" class="admin-panel report-breakdown"></div>
+            </section>
+
+            <section data-admin-section="audit" hidden>
+                <div class="admin-heading"><div><p class="eyebrow">REVIEW ACCOUNTABILITY</p><h1>Audit history</h1><p>Recent staff decisions and workflow changes recorded by the backend.</p></div></div>
+                <div id="auditTable" class="admin-panel"></div>
+            </section>
+        </main>
+    </div>
+    <dialog id="recordDialog" class="admin-dialog"></dialog>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

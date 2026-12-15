@@ -1,0 +1,4 @@
+#policyDetails { margin-top: 20px; }
+.policy-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.policy-actions .btn { text-align: center; }
+#policyConditions { line-height: 1.6; }
