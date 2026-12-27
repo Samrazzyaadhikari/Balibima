@@ -2,7 +2,7 @@
 
 Balibima is a hackathon demonstration of a farmer crop-insurance application and review workflow. FastAPI and SQLite hold persistent accounts, applications, claims, payments, and demonstration policy records. The browser frontend is plain HTML, CSS, and JavaScript.
 
-
+**This is not a licensed insurer or a production insurance service.** The configured provider is fictional. Payment simulation transfers no funds. Generated policy PDFs are marked **DEMONSTRATION ONLY — NOT A VALID INSURANCE POLICY** and confer no coverage. Subsidy and premium results are estimates until an authorized review confirms them.
 
 ## Technology
 
