@@ -96,6 +96,4 @@ SQLite lives at `CodeNova-backend/backend/balibima.db`. Private uploads are stor
 - OCR output is a draft transcription and does not establish authenticity.
 - Automated browser/API end-to-end tests have not been run in the current checkout because its Python virtual environment references a missing Microsoft Store Python installation. See `docs/BALIBIMA_IMPLEMENTATION_REPORT.md` for the exact checks and results.
 
-## Implementation notes
-
-The detailed phase history, endpoint inventory, schema changes, security review, validation results, and limitations are in [`docs/BALIBIMA_IMPLEMENTATION_REPORT.md`](docs/BALIBIMA_IMPLEMENTATION_REPORT.md). `docs/BALIBIMA_IMPLEMENTATION_PLAN.md` was not present in this checkout.
+[`docs/BALIBIMA_IMPLEMENTATION_REPORT.md`](docs/BALIBIMA_IMPLEMENTATION_REPORT.md). `docs/BALIBIMA_IMPLEMENTATION_PLAN.md` was not present in this checkout.
